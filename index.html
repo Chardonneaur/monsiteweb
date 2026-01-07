@@ -1,1 +1,1136 @@
-fffgfgfgfgfgfgf
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Intranet — Cantine</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#101a33;
+      --panel-2:#0f1730;
+      --text:#e9eefc;
+      --muted:#a9b6de;
+      --line:rgba(255,255,255,.10);
+      --accent:#7aa7ff;
+      --good:#42d392;
+      --warn:#ffcc66;
+      --bad:#ff6b6b;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(122,167,255,.25), transparent 60%),
+        radial-gradient(900px 500px at 85% 10%, rgba(66,211,146,.20), transparent 55%),
+        radial-gradient(900px 700px at 50% 110%, rgba(255,204,102,.12), transparent 60%),
+        var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit}
+    .app{
+      display:grid;
+      grid-template-columns: 280px 1fr;
+      min-height:100vh;
+    }
+    /* Sidebar */
+    .sidebar{
+      padding:22px 18px;
+      border-right:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(16,26,51,.95), rgba(12,18,38,.75));
+      backdrop-filter: blur(8px);
+      position:sticky;
+      top:0;
+      height:100vh;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      padding:10px 12px;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.04);
+      box-shadow: var(--shadow);
+    }
+    .logo{
+      width:42px;height:42px;border-radius:12px;
+      background: conic-gradient(from 220deg, var(--accent), rgba(66,211,146,.9), rgba(255,204,102,.85), var(--accent));
+      box-shadow: 0 8px 20px rgba(122,167,255,.18);
+    }
+    .brand h1{
+      font-size:14px;
+      margin:0;
+      line-height:1.2;
+      letter-spacing:.2px;
+    }
+    .brand small{display:block; color:var(--muted); font-size:12px; margin-top:2px}
+    .nav{
+      margin-top:18px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .nav button{
+      all:unset;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 12px;
+      border-radius: 14px;
+      border:1px solid transparent;
+      color:var(--muted);
+      cursor:pointer;
+      user-select:none;
+    }
+    .nav button:hover{
+      background: rgba(255,255,255,.04);
+      border-color: rgba(255,255,255,.06);
+      color: var(--text);
+    }
+    .nav button.active{
+      background: rgba(122,167,255,.12);
+      border-color: rgba(122,167,255,.25);
+      color: var(--text);
+    }
+    .badge{
+      margin-left:auto;
+      font-size:12px;
+      color: var(--text);
+      padding:2px 8px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+    }
+    .sidebar .meta{
+      margin-top:auto;
+      padding:14px 12px;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.03);
+    }
+    .meta .row{display:flex; justify-content:space-between; gap:10px; font-size:12px; color:var(--muted)}
+    .meta .row strong{color:var(--text); font-weight:600}
+    /* Main */
+    .main{
+      padding:26px 26px 40px;
+    }
+    .topbar{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:18px;
+    }
+    .headline h2{margin:0; font-size:20px; letter-spacing:.2px}
+    .headline p{margin:6px 0 0; color:var(--muted); font-size:13px; line-height:1.4}
+    .search{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius: 999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      min-width: 280px;
+      max-width: 440px;
+      width: 35vw;
+    }
+    .search input{
+      all:unset;
+      flex:1;
+      font-size:13px;
+      color: var(--text);
+    }
+    .search input::placeholder{color: rgba(169,182,222,.7)}
+    .grid{
+      display:grid;
+      grid-template-columns: 1.3fr .9fr;
+      gap:16px;
+      align-items:start;
+    }
+    .card{
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding:14px 16px;
+      border-bottom:1px solid var(--line);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .card .hd h3{margin:0; font-size:14px; letter-spacing:.2px}
+    .card .hd .pill{
+      font-size:12px;
+      padding:4px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      color: var(--muted);
+      background: rgba(255,255,255,.03);
+      white-space:nowrap;
+    }
+    .card .bd{padding:16px}
+    .muted{color:var(--muted)}
+    .kpis{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+    }
+    .kpi{
+      padding:12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.12);
+    }
+    .kpi .label{font-size:12px; color:var(--muted)}
+    .kpi .value{margin-top:6px; font-size:18px; font-weight:700}
+    .kpi .sub{margin-top:4px; font-size:12px; color: rgba(169,182,222,.8)}
+    .bar{
+      height:10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.08);
+      overflow:hidden;
+      margin-top:10px;
+    }
+    .bar > i{
+      display:block;
+      height:100%;
+      width: 40%;
+      border-radius:999px;
+      background: linear-gradient(90deg, rgba(122,167,255,.95), rgba(66,211,146,.95));
+    }
+    .menu{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:10px;
+    }
+    .menu-item{
+      padding:12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.12);
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .menu-item h4{margin:0; font-size:13px}
+    .menu-item p{margin:4px 0 0; font-size:12px; color:var(--muted); line-height:1.35}
+    .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+    .tag{
+      font-size:11px;
+      padding:3px 8px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      color: rgba(233,238,252,.9);
+      background: rgba(255,255,255,.03);
+      white-space:nowrap;
+    }
+    .tag.good{border-color: rgba(66,211,146,.35); background: rgba(66,211,146,.10)}
+    .tag.warn{border-color: rgba(255,204,102,.35); background: rgba(255,204,102,.10)}
+    .tag.bad{border-color: rgba(255,107,107,.35); background: rgba(255,107,107,.10)}
+    .price{font-weight:700; font-size:13px; white-space:nowrap}
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:16px;
+      margin-top:16px;
+    }
+    .list{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .list .row{
+      padding:12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.12);
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .list .row strong{font-size:13px}
+    .list .row small{display:block; margin-top:3px; font-size:12px; color:var(--muted); line-height:1.35}
+    .btn{
+      all:unset;
+      cursor:pointer;
+      user-select:none;
+      font-size:13px;
+      font-weight:600;
+      padding:10px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .btn:hover{background: rgba(255,255,255,.08)}
+    .btn.primary{
+      border-color: rgba(122,167,255,.35);
+      background: rgba(122,167,255,.14);
+    }
+    .btn.primary:hover{background: rgba(122,167,255,.20)}
+    .btn.ghost{
+      background: transparent;
+    }
+    .btn.danger{
+      border-color: rgba(255,107,107,.35);
+      background: rgba(255,107,107,.12);
+    }
+    .actions{display:flex; gap:10px; flex-wrap:wrap}
+    .form{
+      display:grid;
+      gap:10px;
+    }
+    .field{
+      display:grid;
+      gap:6px;
+    }
+    label{font-size:12px; color: var(--muted)}
+    input, select, textarea{
+      width:100%;
+      padding:10px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      outline:none;
+      font-size:13px;
+    }
+    textarea{min-height: 96px; resize: vertical}
+    .toast{
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(16,26,51,.92);
+      box-shadow: var(--shadow);
+      color: var(--text);
+      font-size:13px;
+      display:none;
+      max-width: 360px;
+    }
+    .toast.show{display:block; animation: pop .18s ease-out}
+    @keyframes pop { from { transform: translateY(6px); opacity:.0 } to { transform: translateY(0); opacity:1 } }
+
+    /* Sections */
+    .section{display:none}
+    .section.active{display:block}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .app{grid-template-columns: 1fr}
+      .sidebar{height:auto; position:relative}
+      .grid{grid-template-columns: 1fr}
+      .split{grid-template-columns: 1fr}
+      .search{width:100%; min-width: unset}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Intranet Cantine</h1>
+          <small>Organisation • Site principal</small>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navigation">
+        <button class="active" data-section="dashboard" aria-current="page">
+          🏠 Tableau de bord <span class="badge" id="badgeToday">Aujourd’hui</span>
+        </button>
+        <button data-section="menu">🍽️ Menu & Allergènes <span class="badge" id="badgeMenu">4</span></button>
+        <button data-section="commande">🛍️ Commande <span class="badge" id="badgeOrders">0</span></button>
+        <button data-section="annonces">📢 Annonces <span class="badge">3</span></button>
+        <button data-section="contact">💬 Contact & Feedback</button>
+      </nav>
+
+      <div class="meta">
+        <div class="row"><span>Statut cantine</span><strong id="canteenStatus">—</strong></div>
+        <div class="row"><span>Service midi</span><strong>11:45–14:00</strong></div>
+        <div class="row"><span>Click & Collect</span><strong>11:30–13:30</strong></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="headline">
+          <h2 id="pageTitle">Tableau de bord</h2>
+          <p id="pageSubtitle">Infos rapides, affluence estimée, et raccourcis pour la cantine.</p>
+        </div>
+        <div class="search" role="search">
+          🔎
+          <input id="searchInput" placeholder="Rechercher : plat, allergène, annonce…" autocomplete="off" />
+        </div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <section class="section active" id="dashboard">
+        <div class="grid">
+          <div class="card">
+            <div class="hd">
+              <h3>Résumé du jour</h3>
+              <span class="pill" id="todayLabel">—</span>
+            </div>
+            <div class="bd">
+              <div class="kpis">
+                <div class="kpi">
+                  <div class="label">Affluence estimée</div>
+                  <div class="value" id="crowdValue">—</div>
+                  <div class="sub" id="crowdHint">—</div>
+                  <div class="bar" aria-hidden="true"><i id="crowdBar"></i></div>
+                </div>
+                <div class="kpi">
+                  <div class="label">Plat du jour</div>
+                  <div class="value" style="font-size:14px; font-weight:700" id="dishOfDay">—</div>
+                  <div class="sub">Option veggie disponible</div>
+                </div>
+                <div class="kpi">
+                  <div class="label">Temps d’attente</div>
+                  <div class="value" id="waitTime">—</div>
+                  <div class="sub">Selon l’affluence</div>
+                </div>
+              </div>
+
+              <div class="split">
+                <div class="card" style="box-shadow:none; background:rgba(0,0,0,.10); border-color:rgba(255,255,255,.10)">
+                  <div class="hd" style="border-bottom-color:rgba(255,255,255,.10)">
+                    <h3>Horaires & accès</h3>
+                    <span class="pill" id="openClosePill">—</span>
+                  </div>
+                  <div class="bd">
+                    <div class="list">
+                      <div class="row">
+                        <div>
+                          <strong>Service midi</strong>
+                          <small>11:45–14:00 • Paiement badge / CB</small>
+                        </div>
+                        <div class="price">Niveau -1</div>
+                      </div>
+                      <div class="row">
+                        <div>
+                          <strong>Petit-déjeuner</strong>
+                          <small>07:45–09:30 • Viennoiseries & boissons</small>
+                        </div>
+                        <div class="price">Hall</div>
+                      </div>
+                      <div class="row">
+                        <div>
+                          <strong>Click & Collect</strong>
+                          <small>Commande avant 11:00 • Retrait dédié</small>
+                        </div>
+                        <div class="price">Guichet 2</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card" style="box-shadow:none; background:rgba(0,0,0,.10); border-color:rgba(255,255,255,.10)">
+                  <div class="hd" style="border-bottom-color:rgba(255,255,255,.10)">
+                    <h3>Raccourcis</h3>
+                    <span class="pill">Actions rapides</span>
+                  </div>
+                  <div class="bd">
+                    <div class="actions">
+                      <button class="btn primary" id="goOrder">🛍️ Passer une commande</button>
+                      <button class="btn" id="goMenu">🍽️ Voir le menu</button>
+                      <button class="btn ghost" id="goFeedback">💬 Laisser un avis</button>
+                      <button class="btn danger" id="panicAllergens">⚠️ Voir les allergènes</button>
+                    </div>
+                    <p class="muted" style="margin:12px 0 0; font-size:12px; line-height:1.4">
+                      Astuce : tape <strong>gluten</strong> ou <strong>veggie</strong> dans la recherche pour filtrer rapidement.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="hd">
+              <h3>À la une</h3>
+              <span class="pill">Dernières infos</span>
+            </div>
+            <div class="bd">
+              <div class="list" id="highlights">
+                <!-- filled by JS -->
+              </div>
+              <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+                <button class="btn" id="markRead">✅ Marquer comme lu</button>
+                <button class="btn ghost" id="openAnnouncements">📢 Ouvrir les annonces</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU -->
+      <section class="section" id="menu">
+        <div class="grid">
+          <div class="card">
+            <div class="hd">
+              <h3>Menu du jour</h3>
+              <span class="pill">Mis à jour à 10:45</span>
+            </div>
+            <div class="bd">
+              <div class="menu" id="menuList">
+                <!-- filled by JS -->
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="hd">
+              <h3>Allergènes & préférences</h3>
+              <span class="pill">Filtre rapide</span>
+            </div>
+            <div class="bd">
+              <div class="form">
+                <div class="field">
+                  <label for="filterPref">Préférence</label>
+                  <select id="filterPref">
+                    <option value="all">Tout</option>
+                    <option value="veggie">Veggie</option>
+                    <option value="halal">Halal</option>
+                    <option value="sans_gluten">Sans gluten</option>
+                    <option value="sans_lactose">Sans lactose</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="filterAllergen">Allergène à éviter</label>
+                  <select id="filterAllergen">
+                    <option value="none">Aucun</option>
+                    <option value="gluten">Gluten</option>
+                    <option value="lactose">Lactose</option>
+                    <option value="arachide">Arachide</option>
+                    <option value="oeuf">Œuf</option>
+                    <option value="poisson">Poisson</option>
+                    <option value="soja">Soja</option>
+                  </select>
+                </div>
+                <button class="btn primary" id="applyFilters">🔍 Appliquer</button>
+                <button class="btn ghost" id="resetFilters">↩️ Réinitialiser</button>
+                <p class="muted" style="margin:8px 0 0; font-size:12px; line-height:1.45">
+                  Les informations allergènes sont indicatives. En cas de doute, demande au personnel.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMMANDE -->
+      <section class="section" id="commande">
+        <div class="grid">
+          <div class="card">
+            <div class="hd">
+              <h3>Commande — Click & Collect</h3>
+              <span class="pill">Retrait : 11:30–13:30</span>
+            </div>
+            <div class="bd">
+              <form class="form" id="orderForm">
+                <div class="field">
+                  <label for="orderName">Nom</label>
+                  <input id="orderName" placeholder="Ex : Camille Dupont" required />
+                </div>
+                <div class="field">
+                  <label for="orderSlot">Créneau de retrait</label>
+                  <select id="orderSlot" required>
+                    <option value="">Choisir…</option>
+                    <option>11:30–11:45</option>
+                    <option>11:45–12:00</option>
+                    <option>12:00–12:15</option>
+                    <option>12:15–12:30</option>
+                    <option>12:30–12:45</option>
+                    <option>12:45–13:00</option>
+                    <option>13:00–13:15</option>
+                    <option>13:15–13:30</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="orderItem">Plat</label>
+                  <select id="orderItem" required></select>
+                </div>
+                <div class="field">
+                  <label for="orderNotes">Notes (allergènes, cuisson, etc.)</label>
+                  <textarea id="orderNotes" placeholder="Ex : sans fromage, sauce à part…"></textarea>
+                </div>
+                <div class="actions">
+                  <button type="submit" class="btn primary">✅ Valider la commande</button>
+                  <button type="button" class="btn danger" id="clearOrders">🗑️ Effacer mes commandes</button>
+                </div>
+                <p class="muted" style="margin:6px 0 0; font-size:12px">Les commandes sont stockées localement dans ton navigateur (démo).</p>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="hd">
+              <h3>Mes commandes</h3>
+              <span class="pill" id="ordersCount">0</span>
+            </div>
+            <div class="bd">
+              <div class="list" id="ordersList">
+                <p class="muted" style="margin:0; font-size:13px">Aucune commande pour le moment.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ANNONCES -->
+      <section class="section" id="annonces">
+        <div class="card">
+          <div class="hd">
+            <h3>Annonces cantine</h3>
+            <span class="pill">Interne</span>
+          </div>
+          <div class="bd">
+            <div class="list" id="announcementsList">
+              <!-- filled by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section" id="contact">
+        <div class="grid">
+          <div class="card">
+            <div class="hd">
+              <h3>Contact</h3>
+              <span class="pill">Cantine • RH • Services généraux</span>
+            </div>
+            <div class="bd">
+              <div class="list">
+                <div class="row">
+                  <div>
+                    <strong>Équipe cantine</strong>
+                    <small>Pour allergènes, erreurs de plat, questions menu.</small>
+                  </div>
+                  <div class="price">poste 221</div>
+                </div>
+                <div class="row">
+                  <div>
+                    <strong>Services généraux</strong>
+                    <small>Accès, badge, équipements, maintenance.</small>
+                  </div>
+                  <div class="price">poste 118</div>
+                </div>
+                <div class="row">
+                  <div>
+                    <strong>RH</strong>
+                    <small>Subventions repas, politique interne.</small>
+                  </div>
+                  <div class="price">poste 101</div>
+                </div>
+              </div>
+              <p class="muted" style="margin:12px 0 0; font-size:12px">
+                En production, tu peux remplacer ces “postes” par des emails, liens Teams/Slack, ou un annuaire interne.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="hd">
+              <h3>Feedback</h3>
+              <span class="pill">2 minutes</span>
+            </div>
+            <div class="bd">
+              <form class="form" id="feedbackForm">
+                <div class="field">
+                  <label for="fbTheme">Sujet</label>
+                  <select id="fbTheme" required>
+                    <option value="">Choisir…</option>
+                    <option>Qualité des plats</option>
+                    <option>File d’attente / affluence</option>
+                    <option>Options veggie / allergies</option>
+                    <option>Propreté / salle</option>
+                    <option>Autre</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="fbRating">Note</label>
+                  <select id="fbRating" required>
+                    <option value="">Choisir…</option>
+                    <option>⭐</option>
+                    <option>⭐⭐</option>
+                    <option>⭐⭐⭐</option>
+                    <option>⭐⭐⭐⭐</option>
+                    <option>⭐⭐⭐⭐⭐</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="fbMessage">Message</label>
+                  <textarea id="fbMessage" placeholder="Dis-nous ce qui va / ne va pas, et une suggestion si possible." required></textarea>
+                </div>
+                <button class="btn primary" type="submit">📨 Envoyer</button>
+                <p class="muted" style="margin:8px 0 0; font-size:12px">
+                  Démo : l’envoi affiche juste une confirmation. En vrai, brancher sur un endpoint interne.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script>
+    // --------------------------
+    // Données démo (à remplacer par API / CMS interne)
+    // --------------------------
+    const MENU_ITEMS = [
+      {
+        title: "Poulet rôti & légumes de saison",
+        desc: "Servi avec pommes grenailles. Sauce à part possible.",
+        price: "6,40 €",
+        tags: ["halal", "sans_lactose"],
+        allergens: []
+      },
+      {
+        title: "Lasagnes veggie (épinards & ricotta)",
+        desc: "Option végétarienne. Salade incluse.",
+        price: "5,90 €",
+        tags: ["veggie"],
+        allergens: ["gluten", "lactose"]
+      },
+      {
+        title: "Poisson du jour (cabillaud) & riz citronné",
+        desc: "Cuisson vapeur, herbes fraîches.",
+        price: "6,80 €",
+        tags: ["sans_lactose"],
+        allergens: ["poisson"]
+      },
+      {
+        title: "Dessert : yaourt + granola maison",
+        desc: "Alternative : fruit frais.",
+        price: "2,10 €",
+        tags: [],
+        allergens: ["lactose", "gluten"]
+      }
+    ];
+
+    const ANNOUNCEMENTS = [
+      {
+        title: "Semaine du goût : sauces maison",
+        info: "Du lundi au vendredi, sauces et condiments faits sur place (attention : allergènes sur demande).",
+        level: "info"
+      },
+      {
+        title: "Travaux salle (vendredi)",
+        info: "Une zone sera temporairement fermée. Privilégie le click & collect si possible.",
+        level: "warn"
+      },
+      {
+        title: "Nouveau : option sans gluten",
+        info: "Une option sans gluten sera disponible 2×/semaine à partir de la semaine prochaine.",
+        level: "good"
+      }
+    ];
+
+    // --------------------------
+    // Helpers UI
+    // --------------------------
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+    function toast(msg){
+      const el = $("#toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(()=> el.classList.remove("show"), 2600);
+    }
+
+    function formatDateFR(d=new Date()){
+      const fmt = new Intl.DateTimeFormat("fr-FR", { weekday:"long", year:"numeric", month:"long", day:"numeric" });
+      const str = fmt.format(d);
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function getCrowdLevel(now=new Date()){
+      // Démo : affluence basée sur l'heure
+      const h = now.getHours() + now.getMinutes()/60;
+      // 11.75=11:45 -> 14:00
+      if (h < 11.75) return { label:"Faible", pct: 18, wait:"~2–5 min", color:"good" };
+      if (h < 12.25) return { label:"Moyenne", pct: 45, wait:"~6–10 min", color:"warn" };
+      if (h < 13.10) return { label:"Élevée", pct: 78, wait:"~12–18 min", color:"bad" };
+      if (h < 14.00) return { label:"Moyenne", pct: 40, wait:"~6–10 min", color:"warn" };
+      return { label:"Fermée", pct: 0, wait:"—", color:"muted" };
+    }
+
+    function isCanteenOpen(now=new Date()){
+      const h = now.getHours() + now.getMinutes()/60;
+      const open = (h >= 11.75 && h <= 14.00);
+      return open;
+    }
+
+    // --------------------------
+    // Navigation
+    // --------------------------
+    const TITLES = {
+      dashboard: ["Tableau de bord", "Infos rapides, affluence estimée, et raccourcis pour la cantine."],
+      menu: ["Menu & Allergènes", "Consulte le menu du jour et filtre selon tes préférences."],
+      commande: ["Commande", "Réserve ton plat et choisis ton créneau de retrait."],
+      annonces: ["Annonces", "Informations internes de la cantine et de l’organisation."],
+      contact: ["Contact & Feedback", "Contacte les équipes et laisse un avis en 2 minutes."]
+    };
+
+    function goSection(id){
+      $$(".section").forEach(s => s.classList.remove("active"));
+      $("#"+id).classList.add("active");
+
+      $$(".nav button").forEach(b => b.classList.remove("active"));
+      const btn = $(`.nav button[data-section="${id}"]`);
+      if (btn) btn.classList.add("active");
+
+      const [t, s] = TITLES[id] || ["Intranet", ""];
+      $("#pageTitle").textContent = t;
+      $("#pageSubtitle").textContent = s;
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    $$(".nav button").forEach(btn=>{
+      btn.addEventListener("click", ()=> goSection(btn.dataset.section));
+    });
+
+    // Quick actions
+    $("#goOrder").addEventListener("click", ()=> goSection("commande"));
+    $("#goMenu").addEventListener("click", ()=> goSection("menu"));
+    $("#goFeedback").addEventListener("click", ()=> goSection("contact"));
+    $("#panicAllergens").addEventListener("click", ()=>{
+      goSection("menu");
+      toast("Astuce : filtre 'Allergène à éviter' pour masquer les plats concernés.");
+      $("#filterAllergen").focus();
+    });
+
+    // --------------------------
+    // Dashboard init
+    // --------------------------
+    function renderDashboard(){
+      const now = new Date();
+      $("#todayLabel").textContent = formatDateFR(now);
+
+      const open = isCanteenOpen(now);
+      $("#canteenStatus").textContent = open ? "Ouverte" : "Fermée";
+      $("#openClosePill").textContent = open ? "Ouvert maintenant" : "Fermé actuellement";
+
+      const crowd = getCrowdLevel(now);
+      $("#crowdValue").textContent = crowd.label;
+      $("#crowdHint").textContent = open ? "Estimation en temps réel (démo)" : "Hors service";
+      $("#waitTime").textContent = crowd.wait;
+
+      const bar = $("#crowdBar");
+      bar.style.width = (crowd.pct || 0) + "%";
+      // couleur via classes sur tags (simple)
+      bar.style.background = crowd.color === "good"
+        ? "linear-gradient(90deg, rgba(66,211,146,.95), rgba(122,167,255,.85))"
+        : crowd.color === "warn"
+          ? "linear-gradient(90deg, rgba(255,204,102,.95), rgba(122,167,255,.85))"
+          : crowd.color === "bad"
+            ? "linear-gradient(90deg, rgba(255,107,107,.95), rgba(255,204,102,.85))"
+            : "rgba(255,255,255,.12)";
+
+      $("#dishOfDay").textContent = MENU_ITEMS[0]?.title ?? "—";
+
+      // Highlights
+      const hi = $("#highlights");
+      hi.innerHTML = "";
+      const cards = [
+        { title:"Menu du jour publié", info:"Menu actualisé — pense à vérifier les allergènes.", level:"good" },
+        { title:"Affluence", info:`Actuellement : ${crowd.label} (attente ${crowd.wait}).`, level: crowd.color === "muted" ? "info" : crowd.color },
+        { title:"Annonce", info: ANNOUNCEMENTS[0].title, level:"info" }
+      ];
+      cards.forEach(c => hi.appendChild(makeAnnouncementRow(c.title, c.info, c.level)));
+    }
+
+    function makeAnnouncementRow(title, info, level="info"){
+      const row = document.createElement("div");
+      row.className = "row";
+      const tagClass = level === "good" ? "good" : level === "warn" ? "warn" : level === "bad" ? "bad" : "";
+      row.innerHTML = `
+        <div>
+          <strong>${escapeHtml(title)}</strong>
+          <small>${escapeHtml(info)}</small>
+          <div class="tags" style="margin-top:8px">
+            <span class="tag ${tagClass}">${levelLabel(level)}</span>
+          </div>
+        </div>
+        <div class="price">↗</div>
+      `;
+      return row;
+    }
+
+    function levelLabel(level){
+      if(level==="good") return "Info positive";
+      if(level==="warn") return "À savoir";
+      if(level==="bad") return "Important";
+      return "Info";
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    $("#markRead").addEventListener("click", ()=> toast("Marqué comme lu (démo)."));
+    $("#openAnnouncements").addEventListener("click", ()=> goSection("annonces"));
+
+    // --------------------------
+    // Menu rendering + filters
+    // --------------------------
+    function renderMenu(items){
+      const list = $("#menuList");
+      list.innerHTML = "";
+      items.forEach(item=>{
+        const el = document.createElement("div");
+        el.className = "menu-item";
+        const tags = (item.tags || []).map(t => `<span class="tag ${t==='veggie'?'good':''}">${labelTag(t)}</span>`).join("");
+        const alls = (item.allergens || []).map(a => `<span class="tag bad">${labelAllergen(a)}</span>`).join("");
+        el.innerHTML = `
+          <div>
+            <h4>${escapeHtml(item.title)}</h4>
+            <p>${escapeHtml(item.desc)}</p>
+            <div class="tags">${tags}${alls}</div>
+          </div>
+          <div class="price">${escapeHtml(item.price)}</div>
+        `;
+        list.appendChild(el);
+      });
+
+      // badge count
+      $("#badgeMenu").textContent = String(items.length);
+    }
+
+    function labelTag(t){
+      const map = {
+        veggie:"Veggie",
+        halal:"Halal",
+        sans_gluten:"Sans gluten",
+        sans_lactose:"Sans lactose"
+      };
+      return map[t] || t;
+    }
+    function labelAllergen(a){
+      const map = {
+        gluten:"Gluten",
+        lactose:"Lactose",
+        arachide:"Arachide",
+        oeuf:"Œuf",
+        poisson:"Poisson",
+        soja:"Soja"
+      };
+      return map[a] || a;
+    }
+
+    function applyMenuFilters(){
+      const pref = $("#filterPref").value;
+      const avoid = $("#filterAllergen").value;
+
+      let filtered = [...MENU_ITEMS];
+      if (pref !== "all"){
+        filtered = filtered.filter(it => (it.tags||[]).includes(pref));
+      }
+      if (avoid !== "none"){
+        filtered = filtered.filter(it => !(it.allergens||[]).includes(avoid));
+      }
+      renderMenu(filtered);
+      toast(`Filtre appliqué : ${pref==="all"?"tout":labelTag(pref)} • éviter : ${avoid==="none"?"aucun":labelAllergen(avoid)}`);
+    }
+
+    $("#applyFilters").addEventListener("click", applyMenuFilters);
+    $("#resetFilters").addEventListener("click", ()=>{
+      $("#filterPref").value = "all";
+      $("#filterAllergen").value = "none";
+      renderMenu(MENU_ITEMS);
+      toast("Filtres réinitialisés.");
+    });
+
+    // --------------------------
+    // Commandes (localStorage)
+    // --------------------------
+    const LS_KEY = "intranet_cantine_orders_v1";
+
+    function loadOrders(){
+      try{
+        return JSON.parse(localStorage.getItem(LS_KEY) || "[]");
+      }catch(e){ return []; }
+    }
+    function saveOrders(list){
+      localStorage.setItem(LS_KEY, JSON.stringify(list));
+      $("#badgeOrders").textContent = String(list.length);
+      $("#ordersCount").textContent = String(list.length);
+    }
+
+    function renderOrders(){
+      const orders = loadOrders();
+      saveOrders(orders);
+
+      const wrap = $("#ordersList");
+      if (!orders.length){
+        wrap.innerHTML = `<p class="muted" style="margin:0; font-size:13px">Aucune commande pour le moment.</p>`;
+        return;
+      }
+      wrap.innerHTML = "";
+      orders.slice().reverse().forEach(o=>{
+        const row = document.createElement("div");
+        row.className = "row";
+        row.innerHTML = `
+          <div>
+            <strong>${escapeHtml(o.item)}</strong>
+            <small>${escapeHtml(o.name)} • Retrait ${escapeHtml(o.slot)}${o.notes ? " • " + escapeHtml(o.notes) : ""}</small>
+          </div>
+          <div class="price">${escapeHtml(o.price)}</div>
+        `;
+        wrap.appendChild(row);
+      });
+    }
+
+    function fillOrderItems(){
+      const sel = $("#orderItem");
+      sel.innerHTML = `<option value="">Choisir…</option>` +
+        MENU_ITEMS.map((it, idx)=> `<option value="${idx}">${escapeHtml(it.title)} — ${escapeHtml(it.price)}</option>`).join("");
+    }
+
+    $("#orderForm").addEventListener("submit", (e)=>{
+      e.preventDefault();
+      const name = $("#orderName").value.trim();
+      const slot = $("#orderSlot").value;
+      const idx = $("#orderItem").value;
+      const notes = $("#orderNotes").value.trim();
+
+      if (!name || !slot || idx === "") {
+        toast("Merci de remplir le nom, le créneau et le plat.");
+        return;
+      }
+
+      const item = MENU_ITEMS[Number(idx)];
+      const orders = loadOrders();
+      orders.push({
+        name,
+        slot,
+        item: item.title,
+        price: item.price,
+        notes,
+        ts: Date.now()
+      });
+      saveOrders(orders);
+      renderOrders();
+
+      $("#orderNotes").value = "";
+      toast("Commande enregistrée ✅ (démo)");
+    });
+
+    $("#clearOrders").addEventListener("click", ()=>{
+      localStorage.removeItem(LS_KEY);
+      renderOrders();
+      toast("Commandes effacées.");
+    });
+
+    // --------------------------
+    // Annonces
+    // --------------------------
+    function renderAnnouncements(){
+      const list = $("#announcementsList");
+      list.innerHTML = "";
+      ANNOUNCEMENTS.forEach(a=>{
+        list.appendChild(makeAnnouncementRow(a.title, a.info, a.level));
+      });
+    }
+
+    // --------------------------
+    // Feedback
+    // --------------------------
+    $("#feedbackForm").addEventListener("submit", (e)=>{
+      e.preventDefault();
+      const theme = $("#fbTheme").value;
+      const rating = $("#fbRating").value;
+      const msg = $("#fbMessage").value.trim();
+      if(!theme || !rating || !msg){
+        toast("Merci de compléter le sujet, la note et le message.");
+        return;
+      }
+      // Démo : ici tu pourrais POST sur un endpoint interne.
+      $("#fbTheme").value = "";
+      $("#fbRating").value = "";
+      $("#fbMessage").value = "";
+      toast("Merci ! Feedback envoyé 🙌 (démo)");
+    });
+
+    // --------------------------
+    // Recherche globale (menu + annonces)
+    // --------------------------
+    $("#searchInput").addEventListener("input", (e)=>{
+      const q = e.target.value.trim().toLowerCase();
+      if(!q){
+        // reset subtle: only affect menu when menu is open
+        if ($("#menu").classList.contains("active")) renderMenu(MENU_ITEMS);
+        return;
+      }
+      const inMenu = MENU_ITEMS.filter(it =>
+        (it.title + " " + it.desc + " " + (it.tags||[]).join(" ") + " " + (it.allergens||[]).join(" "))
+          .toLowerCase()
+          .includes(q)
+      );
+      const inAnn = ANNOUNCEMENTS.filter(a =>
+        (a.title + " " + a.info).toLowerCase().includes(q)
+      );
+
+      // If menu section active, filter menu live
+      if ($("#menu").classList.contains("active")){
+        renderMenu(inMenu);
+      }
+
+      // If annonces section active, filter announcements live
+      if ($("#annonces").classList.contains("active")){
+        const list = $("#announcementsList");
+        list.innerHTML = "";
+        (inAnn.length ? inAnn : [{title:"Aucun résultat", info:"Essaie un autre terme de recherche.", level:"info"}])
+          .forEach(a => list.appendChild(makeAnnouncementRow(a.title, a.info, a.level)));
+      }
+    });
+
+    // --------------------------
+    // Init
+    // --------------------------
+    function init(){
+      renderDashboard();
+      renderMenu(MENU_ITEMS);
+      renderAnnouncements();
+      fillOrderItems();
+      renderOrders();
+      // "Aujourd'hui" badge
+      $("#badgeToday").textContent = "Aujourd’hui";
+      // refresh dashboard every 30s (simple)
+      setInterval(renderDashboard, 30000);
+    }
+    init();
+  </script>
+</body>
+</html>
